@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" role="img" aria-label="BAUHAUS — Form follows function. Zero shadows. Pure geometry. MIT License.">
+  <rect width="1200" height="100" fill="#111111"/>
+  <rect x="0" y="0" width="400" height="6" fill="#1851A3"/>
+  <rect x="400" y="0" width="400" height="6" fill="#CC2929"/>
+  <rect x="800" y="0" width="400" height="6" fill="#F2C21A"/>
+  <circle cx="46" cy="54" r="11" fill="#1851A3"/>
+  <rect x="65" y="43" width="22" height="22" fill="#CC2929"/>
+  <polygon points="107,43 119,65 95,65" fill="#F2C21A"/>
+  <text x="138" y="61" font-family="'Jost', system-ui, sans-serif" font-size="28" font-weight="800" fill="#FAF8F2" letter-spacing="2">BAUHAUS</text>
+  <text x="1164" y="59" text-anchor="end" font-family="'IBM Plex Mono', monospace" font-size="12" font-weight="600" fill="#F2C21A" letter-spacing="1.2">FORM FOLLOWS FUNCTION · MIT LICENSE</text>
+</svg>

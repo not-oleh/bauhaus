@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 244" role="img" aria-label="Three auto-detected modes: Mode A Standalone, Mode B Scoped .bh, Mode C Full Layered Redesign">
+  <rect width="1200" height="244" fill="#111111"/>
+  <!-- Mode A -->
+  <rect x="2" y="2" width="397" height="240" fill="#FAF8F2"/>
+  <rect x="2" y="2" width="397" height="10" fill="#1851A3"/>
+  <rect x="26" y="30" width="90" height="26" rx="13" fill="#1851A3"/>
+  <text x="71" y="47" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#FAF8F2">MODE A</text>
+  <text x="26" y="92" font-family="'Jost', system-ui, sans-serif" font-size="26" font-weight="800" fill="#111111">STANDALONE SITE</text>
+  <text x="26" y="124" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" fill="#343330">Empty folder or static studio site.</text>
+  <text x="26" y="148" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" fill="#343330">Single HTML file with base.css and</text>
+  <text x="26" y="172" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#1851A3">bauhaus.js inlined verbatim.</text>
+  <text x="26" y="216" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5A5853">ZERO BUILD STEP · INSTANT LOAD</text>
+
+  <!-- Mode B -->
+  <rect x="401" y="2" width="398" height="240" fill="#F2C21A"/>
+  <rect x="401" y="2" width="398" height="10" fill="#111111"/>
+  <rect x="425" y="30" width="90" height="26" fill="#111111"/>
+  <text x="470" y="47" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#F2C21A">MODE B</text>
+  <text x="425" y="92" font-family="'Jost', system-ui, sans-serif" font-size="26" font-weight="800" fill="#111111">SCOPED IN APP</text>
+  <text x="425" y="124" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" fill="#111111">Next.js, Vite, Vue, Rails, Django.</text>
+  <text x="425" y="148" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" fill="#111111">Uses generated @scope (.bh) CSS:</text>
+  <text x="425" y="172" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="700" fill="#111111">base.scoped.css → &lt;div class="bh"&gt;</text>
+  <text x="425" y="216" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#111111">HOST PAGES STAY 100% UNTOUCHED</text>
+
+  <!-- Mode C -->
+  <rect x="801" y="2" width="397" height="240" fill="#FAF8F2"/>
+  <rect x="801" y="2" width="397" height="10" fill="#CC2929"/>
+  <rect x="825" y="30" width="90" height="26" fill="#CC2929"/>
+  <text x="870" y="47" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-size="11" font-weight="700" fill="#FAF8F2">MODE C</text>
+  <text x="825" y="92" font-family="'Jost', system-ui, sans-serif" font-size="26" font-weight="800" fill="#111111">FULL REDESIGN</text>
+  <text x="825" y="124" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" fill="#343330">Restyle generic AI UI in place; keep</text>
+  <text x="825" y="148" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" fill="#343330">routes, handlers &amp; tests intact via:</text>
+  <text x="825" y="172" font-family="'IBM Plex Mono', monospace" font-size="13" font-weight="600" fill="#CC2929">base.layered.css (@layer)</text>
+  <text x="825" y="216" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#5A5853">TAILWIND UTILITIES STILL WIN</text>
+</svg>

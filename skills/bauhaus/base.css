@@ -1,0 +1,647 @@
+/* Bauhaus base — Kandinsky primary triad, shared-wall orthogonal grids,
+   geometric sans typography, shape-coded UI kit, kinetic tile mosaic, and
+   construction-grid overlay (MIT, © 2026 Oleh Hnatkovskyi). */
+
+/* ---------- TOKENS ---------- */
+:root {
+  /* surfaces (Dessau plaster & drafting board) */
+  --canvas: #F4F1E8;         /* warm archival plaster */
+  --surface: #FAF8F2;        /* crisp off-white cell fill */
+  --surface-2: #E8E4D8;      /* muted drafting tint */
+
+  /* ink & structural beams */
+  --ink: #111111;            /* pure structural black */
+  --ink-2: #343330;          /* body prose */
+  --ink-muted: #5A5853;      /* coordinates, captions (6.0:1 on --canvas) */
+  --ink-inv: #FAF8F2;        /* text on --ink surfaces (flips in dark mode) */
+  --rule-hair: #C9C5B9;      /* subtle drafting hairlines */
+
+  /* Kandinsky primary triad (all WCAG AA verified) */
+  --red: #CC2929;            /* Square: emphasis / primary accent (5.3:1 with white) */
+  --red-dark: #A11D1D;
+  --red-ink: #FAF8F2;
+
+  --blue: #1851A3;           /* Circle: interactive / info / focus (7.6:1 with white) */
+  --blue-dark: #103A78;
+  --blue-ink: #FAF8F2;
+
+  --yellow: #F2C21A;         /* Triangle: highlight / energy (12.2:1 with black) */
+  --yellow-dark: #D6A80B;
+  --yellow-ink: #111111;     /* NEVER white on yellow */
+
+  --focus: #1851A3;
+
+  /* zero drop shadows — pure planar geometry */
+  --line-thin: 1px solid var(--rule-hair);
+  --line: 2px solid var(--ink);
+  --line-heavy: 3px solid var(--ink);
+  --wall-gap: 2px;
+
+  --radius: 0px;             /* orthogonal containers */
+  --radius-pill: 9999px;     /* strictly for functional circles & pills */
+
+  /* typography (Paul Renner / Futura geometric lineage) */
+  --font-display: 'Jost', 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* spacing & grid */
+  --max-w: 1320px;
+  --space-xs: 0.5rem;
+  --space-sm: 0.85rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.25rem;
+  --space-xl: 3.5rem;
+
+  /* kinetic mechanical motion */
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark mode — Kinetik Nocturnal (matte black canvas + stark white walls + glowing primaries) */
+[data-theme="dark"] {
+  --canvas: #111111;
+  --surface: #181817;
+  --surface-2: #242321;
+  --ink: #F4F1E8;
+  --ink-2: #D4D0C5;
+  --ink-muted: #A19D92;
+  --ink-inv: #111111;
+  --rule-hair: #33322E;
+  --red: #E03A3A;
+  --red-dark: #B92626;
+  --red-ink: #FAF8F2;
+  --blue: #2F70CC;
+  --blue-dark: #2155A1;
+  --blue-ink: #FAF8F2;
+  --yellow: #F4C825;
+  --yellow-ink: #111111;
+  --focus: #F4C825;
+}
+
+/* ---------- BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--canvas);
+  text-align: start;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, svg { max-width: 100%; display: block; }
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--blue); }
+::selection { background: var(--yellow); color: var(--yellow-ink); }
+p + p { margin-top: 0.85em; }
+code, kbd, samp { font-family: var(--font-mono); font-size: 0.88em; }
+:not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--surface-2);
+  border: 1px solid var(--ink);
+}
+pre {
+  overflow-x: auto;
+  padding: var(--space-md);
+  font: 0.86rem/1.6 var(--font-mono);
+  background: var(--ink);
+  color: var(--ink-inv);
+  border-top: 4px solid var(--red);
+}
+*:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.6rem 1.1rem;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  border: var(--line);
+  font: 700 0.78rem/1 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; color: var(--yellow-ink); }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- COMPONENTS ---------- */
+
+.bh-container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* Faint optional architectural blueprint dot/line grid background */
+.bh-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+[data-theme="dark"] .bh-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 241, 232, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 232, 0.06) 1px, transparent 1px);
+}
+
+/* Exposed live 12-column Bauhaus construction grid overlay ([data-grid="on"]) */
+.bh-grid-overlay {
+  display: none;
+}
+[data-grid="on"] .bh-grid-overlay {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+  pointer-events: none;
+  z-index: 980;
+}
+.bh-grid-overlay span {
+  border-left: 1px dashed rgba(204, 41, 41, 0.28);
+  height: 100%;
+  padding: 4.5rem 0.25rem 0;
+  font: 600 0.6rem/1 var(--font-mono);
+  color: rgba(204, 41, 41, 0.6);
+}
+.bh-grid-overlay span:last-child { border-right: 1px dashed rgba(204, 41, 41, 0.28); }
+
+/* ---------- ARCHITECTURAL STICKY HEADER ---------- */
+.bh-nav {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--surface);
+  border-bottom: var(--line);
+}
+.bh-nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  min-height: 58px;
+}
+.bh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 1.25rem;
+  font: 800 1.15rem/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-right: var(--line);
+}
+.bh-brand:hover { color: var(--ink); background: var(--yellow); color: var(--yellow-ink); }
+.bh-triad-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.bh-triad-mark i { display: block; }
+.bh-mark-circle { width: 13px; height: 13px; border-radius: var(--radius-pill); background: var(--blue); }
+.bh-mark-square { width: 12px; height: 12px; background: var(--red); }
+.bh-mark-tri {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 13px solid var(--yellow);
+}
+
+.bh-nav-links {
+  display: flex;
+  list-style: none;
+  margin-left: auto;
+}
+.bh-nav-links li { display: flex; }
+.bh-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-left: var(--line);
+  font: 600 0.76rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bh-nav-links a:hover { background: var(--ink); color: var(--ink-inv); }
+
+.bh-nav-controls {
+  display: flex;
+  align-items: stretch;
+}
+.bh-nav-btn {
+  appearance: none;
+  border: 0;
+  border-left: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 0.9rem;
+  font: 600 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bh-nav-btn:hover { background: var(--ink); color: var(--ink-inv); }
+.bh-nav-btn[aria-pressed="true"] { background: var(--red); color: var(--red-ink); }
+
+/* ---------- SHARED-WALL ORTHOGONAL GRID (MONDRIAN / DESSAU) ---------- */
+.bh-walls {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--wall-gap);
+  background: var(--ink);
+  border: var(--line);
+}
+.bh-walls + .bh-walls { border-top: 0; }
+.bh-cell {
+  background: var(--surface);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  min-width: 0;
+  position: relative;
+}
+.bh-cell--flush { padding: 0; }
+.bh-cell--canvas { background: var(--canvas); }
+.bh-cell--tint { background: var(--surface-2); }
+.bh-cell--red { background: var(--red); color: var(--red-ink); }
+.bh-cell--blue { background: var(--blue); color: var(--blue-ink); }
+.bh-cell--yellow { background: var(--yellow); color: var(--yellow-ink); }
+.bh-cell--ink { background: var(--ink); color: var(--ink-inv); }
+.bh-cell--red a, .bh-cell--blue a { color: inherit; }
+.bh-cell--yellow a { color: var(--yellow-ink); }
+
+.span-12 { grid-column: span 12; }
+.span-8  { grid-column: span 8; }
+.span-7  { grid-column: span 7; }
+.span-6  { grid-column: span 6; }
+.span-5  { grid-column: span 5; }
+.span-4  { grid-column: span 4; }
+.span-3  { grid-column: span 3; }
+
+/* ---------- TYPOGRAPHY & VERTICAL SPINES ---------- */
+.bh-display-xl {
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+.bh-display-lg {
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+.bh-display-md {
+  font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+  line-height: 1.08;
+}
+.bh-lead {
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  max-width: 54ch;
+}
+.bh-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 600 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.bh-stat-num {
+  font: 800 clamp(2.4rem, 5vw, 4.2rem)/0.95 var(--font-display);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Iconic Bauhaus rotated vertical poster spine */
+.bh-spine-layout {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+.bh-spine {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: var(--line);
+  padding-left: 0.55rem;
+  font: 700 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* Shape-coded indicator glyphs */
+.bh-shape {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.bh-shape--circle { width: 14px; height: 14px; border-radius: var(--radius-pill); background: var(--blue); }
+.bh-shape--square { width: 13px; height: 13px; background: var(--red); }
+.bh-shape--tri {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 13px solid var(--yellow);
+}
+
+/* ---------- KINETIC BAUHAUS TILE MOSAIC ---------- */
+.bh-mosaic {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--wall-gap);
+  background: var(--ink);
+  width: 100%;
+  height: 100%;
+}
+.bh-mosaic--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bh-tile {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  background: var(--surface);
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+  position: relative;
+}
+.bh-tile svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 420ms var(--ease-snap);
+}
+.bh-tile:hover svg { transform: scale(1.03); }
+.bh-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; z-index: 2; }
+
+/* ---------- SHAPE-CODED BAUHAUS UI KIT CONTROLS ---------- */
+.bh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.bh-btn:hover { background: var(--ink); color: var(--ink-inv); text-decoration: none; }
+.bh-btn--pill { border-radius: var(--radius-pill); padding-inline: 1.45rem; }
+.bh-btn--ink { background: var(--ink); color: var(--ink-inv); }
+.bh-btn--ink:hover { background: var(--red); border-color: var(--red); color: var(--red-ink); }
+.bh-btn--red { background: var(--red); border-color: var(--ink); color: var(--red-ink); }
+.bh-btn--red:hover { background: var(--red-dark); color: var(--red-ink); }
+.bh-btn--blue { background: var(--blue); border-color: var(--ink); color: var(--blue-ink); }
+.bh-btn--blue:hover { background: var(--blue-dark); color: var(--blue-ink); }
+.bh-btn--yellow { background: var(--yellow); border-color: var(--ink); color: var(--yellow-ink); }
+.bh-btn--yellow:hover { background: var(--ink); color: var(--yellow); }
+
+/* Pill Toggle Switch (Circle inside Pill Track) */
+.bh-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  font: 600 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  user-select: none;
+}
+.bh-switch input {
+  appearance: none;
+  width: 52px;
+  height: 28px;
+  border: var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-snap);
+}
+.bh-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  transition: transform 0.22s var(--ease-snap), background 0.2s ease;
+}
+.bh-switch input:checked { background: var(--blue); }
+.bh-switch input:checked::after { transform: translateX(24px); background: var(--yellow); }
+
+/* Architectural Range Slider (Black Beam + Red Circle) */
+.bh-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--ink);
+  outline: none;
+  cursor: pointer;
+}
+.bh-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  border: var(--line);
+  cursor: pointer;
+}
+.bh-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--red);
+  border: var(--line);
+  cursor: pointer;
+}
+
+/* Triad Segmented Progress Meter */
+.bh-meter {
+  display: flex;
+  height: 18px;
+  border: var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+.bh-meter-seg { height: 100%; transition: width 0.35s var(--ease-snap); }
+
+/* Filter / Workshop Tabs (Shared-wall pills & squares) */
+.bh-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: var(--line);
+  background: var(--ink);
+  gap: var(--wall-gap);
+}
+.bh-tab {
+  appearance: none;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.6rem 1.05rem;
+  min-height: 40px;
+  font: 600 0.74rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.bh-tab:hover { background: var(--surface-2); }
+.bh-tab[aria-selected="true"] { background: var(--ink); color: var(--ink-inv); }
+
+/* Form Inputs & Labels */
+.bh-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font: 600 0.7rem/1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.bh-input, .bh-select, .bh-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 0.94rem/1.4 var(--font-body);
+}
+.bh-input:focus, .bh-select:focus, .bh-textarea:focus {
+  border-color: var(--blue);
+  background: var(--canvas);
+}
+
+/* Orthogonal Specification Table */
+.bh-table-wrap { overflow-x: auto; border: var(--line); }
+.bh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 500 0.88rem/1.45 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.bh-table th {
+  text-align: start;
+  padding: 0.7rem 0.9rem;
+  background: var(--ink);
+  color: var(--ink-inv);
+  font: 600 0.7rem/1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.bh-table td {
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--ink);
+  background: var(--surface);
+}
+.bh-table .num { text-align: end; font-family: var(--font-mono); }
+
+/* Architectural Footer */
+.bh-footer {
+  background: var(--ink);
+  color: var(--ink-inv);
+  border-top: var(--line-heavy);
+  padding: var(--space-lg) 0;
+}
+.bh-footer a { color: var(--ink-inv); }
+.bh-footer a:hover { color: var(--yellow); }
+
+/* ---------- RESPONSIVE BREAKPOINTS ---------- */
+@media (max-width: 960px) {
+  .bh-nav-links { display: none; }
+  .span-8, .span-7, .span-5 { grid-column: span 12; }
+  .span-4 { grid-column: span 6; }
+  .span-3 { grid-column: span 6; }
+}
+
+@media (max-width: 680px) {
+  .bh-container { padding: 0 0.75rem; }
+  .bh-walls { grid-template-columns: minmax(0, 1fr); }
+  .span-12, .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 { grid-column: span 1; }
+  .bh-spine-layout { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .bh-spine {
+    writing-mode: horizontal-tb;
+    transform: none;
+    border-left: 0;
+    border-bottom: var(--line);
+    padding: 0 0 0.45rem;
+  }
+  .bh-brand { padding: 0 0.75rem; font-size: 0.95rem; }
+  .bh-nav-btn { padding: 0 0.6rem; font-size: 0.65rem; }
+  .bh-hide-sm { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bh-tile svg, .bh-switch input::after, .bh-meter-seg { transition: none !important; }
+}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes bh-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "bauhaus",
+  "version": "1.0.0",
+  "description": "Build authentic Bauhaus web UI and interactive systems: Kandinsky primary triad (red, blue, yellow), zero-shadow shared-wall orthogonal grids, geometric sans typography, vertical spines, shape-coded UI primitives, exposed construction-grid overlay, and kinetic interactive tile mosaics.",
+  "author": {
+    "name": "Oleh Hnatkovskyi",
+    "url": "https://github.com/not-oleh"
+  },
+  "license": "MIT",
+  "keywords": [
+    "bauhaus",
+    "modernism",
+    "geometric",
+    "de-stijl",
+    "swiss",
+    "design-system",
+    "ui",
+    "css"
+  ]
+}
